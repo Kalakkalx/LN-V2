@@ -1,0 +1,29 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>HINDUSTHAN DON</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#152632;color:ivory;font:bold 15px Arial;overflow:hidden}canvas,#menu,#hud{position:fixed;inset:0;width:100%;height:100%}#menu{background:linear-gradient(90deg,#081727df,transparent 80%);display:flex;flex-direction:column;align-items:start;justify-content:center;padding:7vw}h1{font:1000 min(7vw,12vh)/.88 Impact,'Arial Black',sans-serif;letter-spacing:-.055em;transform:skew(-7deg) rotate(-4deg);text-shadow:0 .07em #201625;margin:.3em 0 .6em}strong{display:block;color:#ffba23;font-size:2.65em;letter-spacing:-.07em}button{border:0;background:#ffbd21;color:#171829;font:bold 18px Arial;padding:16px 32px;border-radius:9px;box-shadow:0 5px #a84a16;cursor:pointer}small{letter-spacing:3px;color:#ffd268}p{line-height:1.6;text-shadow:0 1px 4px black;max-width:310px}#hud{pointer-events:none;text-shadow:1px 2px 3px #111}#hud button{pointer-events:auto;position:absolute}#stats,#pause{top:18px;background:#102031dc;border-radius:12px;padding:12px 18px;color:white;box-shadow:none}#stats{position:absolute;left:18px;font-size:18px}#pause{right:18px}#fire,#stick{bottom:7%;width:94px;height:94px;border-radius:50%;border:3px solid #fff9;padding:0}#fire{right:6%;background:#fa512dca;color:white;box-shadow:0 0 0 7px #21182255}#stick{left:6%;background:#15213c55;box-shadow:none}i{display:block;margin:auto;border-radius:50%;background:#fffe;width:44px;height:44px}#aim,#msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:32px Arial}#msg{top:23%;font:bold 21px Arial;color:#ffda52;white-space:nowrap}#tip{position:absolute;bottom:5%;width:100%;text-align:center} [hidden]{display:none!important}
+@media(orientation:portrait){#menu{justify-content:end;padding-bottom:9vh;background:linear-gradient(0deg,#081727f2,transparent 80%)}h1{font-size:11vw}p{font-size:13px;max-width:80vw}#tip{bottom:23%}}
+#hud{--unit:clamp(42px,10vh,62px);font-size:12px}
+#hud button{background:#14223285;border:1.5px solid #e2f7ffab;box-shadow:inset 0 0 14px #fff3,0 2px 6px #0003;color:white;padding:0}
+#hud .round{height:var(--unit);width:var(--unit);border-radius:50%;font-size:22px}
+#hud button:active,#hud .active{background:#4099b9aa;box-shadow:0 0 14px #94ebff}
+#hud #stick{left:9%;bottom:9%;width:112px;height:112px;background:radial-gradient(#2227,#14263455);outline:5px solid #fff2}
+#stick i{background:linear-gradient(140deg,#ffffffdb,#acc3cc88);border:1px solid white}
+#hud #fire{right:10%;bottom:15%;width:82px;height:82px;font-size:15px;border:2px solid #ddffff;background:radial-gradient(#8dc4d98a,#214252ba);box-shadow:0 0 0 4px #92eaff6b,0 0 18px #63e8ff,inset 0 0 15px #eff}
+#fire b{display:block;font-size:29px;line-height:30px}
+#zoom{right:11%;bottom:calc(15% + 99px)}#reload{right:calc(10% + 99px);bottom:12%}#jump{right:2%;bottom:5%}#sprint{left:calc(9% + 103px);bottom:calc(9% + 90px)}
+#hud #pause{right:14px;top:14px;width:39px;height:39px;background:#11212bcc}
+#map{position:absolute;top:12px;left:12px;width:clamp(74px,19vh,124px);height:auto;border:2px solid #d3ebf2bb;border-radius:50%;box-shadow:0 2px 8px #0006}
+#stats,#ammo,#compass{position:absolute;top:16px;background:#102131bb;border-radius:5px;padding:8px 11px;color:#fff;font-size:14px}
+#stats{left:calc(clamp(74px,19vh,124px) + 18px);color:#ffd660}#ammo{right:59px}#compass{left:50%;transform:translateX(-50%);letter-spacing:2px;background:linear-gradient(90deg,transparent,#142d40aa,transparent)}
+#tip{font-size:13px}#aim{font-size:24px}
+@media(orientation:portrait){#compass{top:61px}#hud #stick{left:5%;width:96px;height:96px}#hud #fire{right:9%}#sprint{left:24%}#jump{bottom:3%}#tip{bottom:32%}#reload{bottom:6%}}
+#hud #weapon,#hud #mute{top:58px;right:58px;padding:9px 12px;background:#102131dc;font-size:12px;border-radius:7px;border-bottom:3px solid orange}
+#hud #mute{right:12px;padding:9px 6px;border-bottom-color:#a2ebee}
+#spark{position:absolute;left:49%;top:49%;width:3vmin;height:3vmin;opacity:0;border-radius:100%;background:#fff6bd;box-shadow:0 0 16px 8px #ff9737}
+@media(orientation:portrait){#compass{top:102px}}
+@media(max-height:420px){#hud #zoom{bottom:46%}#hud #weapon,#hud #mute{top:55px}}
+</style>
+<script type=importmap>{"imports":{"three":"./three.js"}}</script>
+<canvas id=view></canvas><section id=menu><small id=label>கோவை • FREE PLAY</small><h1>HINDUSTHAN<strong>DON</strong></h1><button id=start disabled>LOADING…</button><p id=desc>Explore the crossroads. Tap a Don for 10 points or a rider for 20.</p></section>
+<section id=hud hidden><button id=weapon aria-label="Switch weapon">PISTOL</button><button id=mute>SFX</button><div id=spark></div><canvas id=map width=180 height=180></canvas><div id=compass></div><div id=ammo></div><button class=round id=sprint aria-label="Sprint">»</button><button class=round id=zoom aria-label="Aim">◎</button><button class=round id=reload aria-label="Reload">↻</button><button class=round id=jump aria-label="Jump">↑</button><div id=stats></div><button id=pause>Ⅱ</button><div id=aim>⊕</div><div id=msg></div><div id=tip>Drag to look · Tap weapon to switch</div><button id=stick><i></i></button><button id=fire><b>◩</b>FIRE</button></section>
+<script type=module src="./game.js"></script></html>
